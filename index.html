@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160912">
+
+    <title>El tesoro de mi corazón</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div id="particles" aria-hidden="true"></div>
+
+    <!-- ESCENA 1: PORTADA -->
+    <main id="home" class="scene active">
+
+        <div class="hero">
+
+            <div class="treasure-icon" aria-hidden="true">🗝️</div>
+
+            <p class="subtitle">Una aventura hecha para ti</p>
+
+            <h1>El tesoro de<br><span>mi corazón</span></h1>
+
+            <div class="ornament">✦ ─── ♡ ─── ✦</div>
+
+            <p class="description">
+                He escondido pequeños pedacitos de mi corazón
+                a lo largo de esta aventura. Cada secreto guarda
+                algo que quiero decirte y solamente tú puedes
+                descubrirlos.
+            </p>
+
+            <button id="startBtn" class="magic-button">
+                Comenzar nuestra aventura
+                <span>♡</span>
+            </button>
+
+            <p class="dedication">Con todo mi amor, para ti.</p>
+
+        </div>
+
+    </main>
+
+    <!-- ESCENA 2: VIDEO SECRETO -->
+    <section id="videoScene" class="scene">
+
+        <div class="video-card">
+
+            <p class="subtitle">Nuestro primer secreto</p>
+
+            <h2>Antes de comenzar...</h2>
+
+            <p class="description">
+                Hay algo especial que quiero compartir contigo.
+                Quiero que lo veas con el corazón.
+            </p>
+
+            <div class="video-container">
+
+                <iframe
+                    id="secretVideo"
+                    title="Un video especial para ti"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    hidden>
+                </iframe>
+
+                <p id="videoPlaceholder">
+                    ♡ Un mensaje especial te espera aquí.
+                </p>
+
+            </div>
+
+            <button id="continueBtn" class="magic-button">
+                Continuar la aventura
+                <span>✦</span>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ESCENA 3: INICIO DE LAS MISIONES -->
+    
+<!-- MISIÓN 01: LA CARTA PERDIDA -->
+<section id="missionScene" class="scene">
+
+    <div class="mission-card">
+
+        <p class="subtitle">Misión 01</p>
+
+        <h2>La carta perdida</h2>
+
+        <p class="description">
+            He escondido una carta en uno de estos objetos.
+            Si logras encontrarla, descubrirás algo que
+            llevo guardado en mi corazón.
+        </p>
+
+        <div class="clue-box">
+            <span>✦ Pista secreta ✦</span>
+
+            <p>
+                Busca donde la belleza tiene pétalos
+                y las espinas protegen un secreto.
+            </p>
+        </div>
+
+        <div class="objects-grid">
+
+            <button class="secret-object" data-object="moon">
+                <span>🌙</span>
+                Luna
+            </button>
+
+            <button class="secret-object" data-object="key">
+                <span>🗝️</span>
+                Llave
+            </button>
+
+            <button class="secret-object" data-object="butterfly">
+                <span>🦋</span>
+                Mariposa
+            </button>
+
+            <button class="secret-object" data-object="diamond">
+                <span>💎</span>
+                Diamante
+            </button>
+
+            <button class="secret-object" data-object="rose">
+                <span>🌹</span>
+                Rosa
+            </button>
+
+            <button class="secret-object" data-object="candle">
+                <span>🕯️</span>
+                Vela
+            </button>
+
+        </div>
+
+        <p id="missionFeedback" aria-live="polite"></p>
+
+        <!-- CARTA DESBLOQUEADA -->
+
+        <article id="loveLetter" class="love-letter" hidden>
+
+            <div class="letter-heart">♡</div>
+
+            <h3 tabindex="-1">Para el amor de mi vida</h3>
+
+            <p>
+                Mia mor hermosa, que fortuna amor por tenerte en mi vida,
+                en verdad no sabes lo que significó tu llegada a mi vida,
+                cuando habia perdido la esperanza de encontrar a alguien tan especial como tú,
+                llegaste sin avisar a mi vida, y ahora no puedo imaginar mi vida sin ti, eres la persona que me hace sonreír cada día.
+            </p>
+
+            <p>
+                Amo verte sonreír, con cada detalito asi sea chiquito, tu sonrrisa
+                llega hasta lo mas profundo de mi corazón, y me hace sentir que todo vale la pena.
+            </p>
+
+            <p>
+                De verdad que afortunado soy de tenerte con migo, eres tan especial, tan madura,
+                eso te haca ver mucho mas hermosa, y me hace sentir que soy el hombre mas afortunado del mundo.
+            </p>
+
+            <div class="letter-signature">
+                Con todo mi amor,<br>
+                Darwin.
+            </div>
+
+        </article>
+
+        <div id="missionReward" class="mission-reward" hidden>
+
+            <div class="reward-icon">💖</div>
+
+            <p>¡Primer fragmento encontrado!</p>
+
+            <div class="treasure-progress"
+                 aria-label="Un fragmento de cuatro">
+                <span class="collected">♥</span>
+                <span>♡</span>
+                <span>♡</span>
+                <span>♡</span>
+            </div>
+
+            <button id="nextMissionBtn" class="magic-button">
+                Descubrir el siguiente secreto ✦
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISIÓN 02: EL ACERTIJO DEL CORAZÓN -->
+<section id="riddleScene" class="scene">
+
+    <div class="mission-card">
+
+        <p class="subtitle">Misión 02</p>
+
+        <h2>El acertijo del corazón</h2>
+
+        <p class="description">
+            Tres palabras esconden una promesa que quiero
+            hacerte. Descúbrelas ordenando las letras.
+        </p>
+
+        <div id="secretPhrase" class="secret-phrase">
+            <span>♡ ♡</span>
+            <span>♡ ♡</span>
+            <span>♡ ♡</span>
+        </div>
+
+        <div id="riddlePuzzle">
+
+            <p id="riddleCounter" class="riddle-counter"></p>
+
+            <div class="clue-box">
+                <span>✦ Pista secreta ✦</span>
+
+                <p id="riddleClue"></p>
+            </div>
+
+            <div id="wordSlots"
+                 class="word-slots"
+                 aria-live="polite">
+            </div>
+
+            <div id="riddleLetters" class="letter-options">
+            </div>
+
+            <div class="puzzle-actions">
+
+                <button id="clearWordBtn"
+                        class="secondary-button">
+                    Borrar
+                </button>
+
+                <button id="checkWordBtn"
+                        class="magic-button"
+                        disabled>
+                    Comprobar palabra
+                </button>
+
+            </div>
+
+            <p id="riddleFeedback" aria-live="polite"></p>
+
+        </div>
+
+        <!-- RECOMPENSA -->
+
+        <div id="riddleReward" class="mission-reward" hidden>
+
+            <div class="reward-icon">💗</div>
+
+            <article class="love-letter">
+
+                <h3 tabindex="-1">Te elijo siempre</h3>
+
+                <p>
+                    No solamente cuando todo es perfecto,
+                    te elijo en las adverisades, en el llanto,
+                    te elijo en los días soleados y en los días nublados,
+                    te elijo en los días felices y en los días tristes.
+                </p>
+
+                <p>
+                    Te elijo en nuestras risas, en nuestros
+                    silencios, en la distancia y en cada sueño
+                    que todavía nos falta cumplir.
+                </p>
+
+                <p>
+                    Porque amarte no es una casualidad,
+                    es una decisión que quiero tomar
+                    una y otra vez.
+                </p>
+
+            </article>
+
+            <p>¡Segundo fragmento encontrado!</p>
+
+            <div class="treasure-progress">
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+                <span>♡</span>
+                <span>♡</span>
+            </div>
+
+            <button id="nextHeartMission"
+                    class="magic-button">
+                Continuar nuestra aventura ✦
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISIÓN 03: ATRAPA MI CORAZÓN -->
+<section id="heartScene" class="scene">
+
+    <div class="mission-card">
+
+        <p class="subtitle">Misión 03</p>
+
+        <h2>Atrapa mi corazón</h2>
+
+        <p class="description">
+            He escondido siete razones por las que estoy
+            enamorado de ti. Atrapa cada corazón para
+            descubrirlas.
+        </p>
+
+        <div class="heart-score">
+            <span>Corazones atrapados</span>
+            <strong id="heartCounter">0 / 7</strong>
+        </div>
+
+        <div class="heart-progress">
+            <div id="heartProgressFill"></div>
+        </div>
+
+        <!-- TABLERO DEL JUEGO -->
+
+        <div id="heartBoard" class="heart-board">
+
+            <div id="heartBoardMessage"
+                 class="heart-board-message">
+
+                <span>💘</span>
+
+                <p>Mi corazón te está esperando...</p>
+
+            </div>
+
+            <button id="heartTarget"
+                    class="heart-target"
+                    aria-label="Atrapar corazón"
+                    hidden>
+
+                <span>♥</span>
+
+            </button>
+
+        </div>
+
+        <p id="heartFeedback"
+           class="heart-feedback"
+           aria-live="polite">
+
+            ¿Preparada para comenzar?
+
+        </p>
+
+        <button id="startHeartGameBtn"
+                class="magic-button">
+
+            Comenzar el juego ♡
+
+        </button>
+
+        <!-- RECOMPENSA -->
+
+        <div id="heartReward" class="mission-reward" hidden>
+
+            <div class="reward-icon">💞</div>
+
+            <article class="love-letter">
+
+                <h3 tabindex="-1">
+                    Mi corazón siempre será tuyo
+                </h3>
+
+                <p>
+                    Acabas de encontrar siete razones
+                    por las que te amo, pero la verdad
+                    es que existen muchísimas más.
+                </p>
+
+                <p>
+                    Amo cada pequeño detalle que te
+                    convierte en la persona maravillosa
+                    que eres.
+                </p>
+
+                <p>
+                    Y aunque este juego termine,
+                    quiero seguir descubriendo nuevas
+                    razones para enamorarme de ti cada día.
+                </p>
+
+            </article>
+
+            <p>¡Tercer fragmento encontrado!</p>
+
+            <div class="treasure-progress">
+
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+                <span>♡</span>
+
+            </div>
+
+            <button id="nextCodeMission"
+                    class="magic-button">
+
+                Descubrir el último secreto ✦
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MISIÓN 04: EL CÓDIGO SECRETO -->
+<section id="codeScene" class="scene">
+
+    <div class="mission-card">
+
+        <div class="treasure-icon">🔐</div>
+
+        <p class="subtitle">Misión 04</p>
+
+        <h2>El código secreto</h2>
+
+        <p class="description">
+            Has llegado muy lejos, mi amor.
+            Una última clave te separa de descubrir
+            el tesoro más importante de esta aventura.
+        </p>
+
+        <div class="code-clues">
+
+            <div class="code-clue">
+                <span>01</span>
+                <p>¿Cuántos objetos había en la misión de la carta perdida?</p>
+            </div>
+
+            <div class="code-clue">
+                <span>02</span>
+                <p>¿Cuántas palabras formaban nuestra declaración secreta?</p>
+            </div>
+
+            <div class="code-clue">
+                <span>03</span>
+                <p>¿Cuántos corazones tuviste que atrapar?</p>
+            </div>
+
+            <div class="code-clue">
+                <span>04</span>
+                <p>¿Cuántos fragmentos del tesoro debes reunir en total?</p>
+            </div>
+
+        </div>
+
+        <!-- TECLADO NUMÉRICO -->
+
+        <form id="secretCodeForm" class="code-panel">
+
+            <label for="secretCodeInput">
+                Introduce la clave de cuatro dígitos
+            </label>
+
+            <input
+                id="secretCodeInput"
+                class="code-input"
+                type="text"
+                inputmode="numeric"
+                maxlength="4"
+                autocomplete="off"
+                placeholder="••••"
+            >
+
+            <div class="code-keypad">
+
+                <button type="button" data-digit="1">1</button>
+                <button type="button" data-digit="2">2</button>
+                <button type="button" data-digit="3">3</button>
+
+                <button type="button" data-digit="4">4</button>
+                <button type="button" data-digit="5">5</button>
+                <button type="button" data-digit="6">6</button>
+
+                <button type="button" data-digit="7">7</button>
+                <button type="button" data-digit="8">8</button>
+                <button type="button" data-digit="9">9</button>
+
+                <button type="button" data-action="clear">AC</button>
+                <button type="button" data-digit="0">0</button>
+                <button type="button" data-action="back"
+                        aria-label="Borrar último dígito">
+                    ⌫
+                </button>
+
+            </div>
+
+            <p id="codeFeedback" aria-live="polite"></p>
+
+            <button id="unlockCodeBtn"
+                    type="submit"
+                    class="magic-button"
+                    disabled>
+
+                Desbloquear el secreto 🗝️
+
+            </button>
+
+        </form>
+
+
+        <!-- RECOMPENSA FINAL DE LAS MISIONES -->
+
+        <div id="codeReward"
+             class="mission-reward"
+             hidden>
+
+            <div class="reward-icon">🔓</div>
+
+            <article class="love-letter">
+
+                <h3 tabindex="-1">
+                    Lo has conseguido, mi amor
+                </h3>
+
+                <p>
+                    Has encontrado cada pedacito de mi
+                    corazón y descubierto todos los secretos
+                    que había preparado para ti.
+                </p>
+
+                <p>
+                    Pero todavía queda algo que quiero decirte.
+                    Algo mucho más importante que cualquier
+                    acertijo o cualquier juego.
+                </p>
+
+                <p>
+                    Ha llegado el momento de descubrir
+                    tu verdadero tesoro.
+                </p>
+
+            </article>
+
+            <p>¡Todos los fragmentos encontrados!</p>
+
+            <div class="treasure-progress">
+
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+                <span class="collected">♥</span>
+
+            </div>
+
+            <button id="openFinalTreasure"
+                    class="magic-button">
+
+                Descubrir mi tesoro ✨
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EL GRAN TESORO FINAL -->
+<section id="treasureScene" class="scene">
+
+    <div class="final-content">
+
+        <p class="subtitle">
+            Todos los fragmentos encontrados
+        </p>
+
+        <h2>Mi verdadero tesoro</h2>
+
+        <p class="description">
+            Has recorrido cada secreto, descubierto
+            mis sentimientos y reunido todos los
+            pedacitos de mi corazón.
+        </p>
+
+        <!-- COFRE INTERACTIVO -->
+
+        <button id="treasureChestBtn"
+                class="treasure-chest-button"
+                aria-label="Abrir el cofre del tesoro"
+                aria-expanded="false"
+                aria-controls="finalMessage">
+
+            <span class="chest-shell">
+
+                <span class="chest-glow"></span>
+
+                <span class="chest-lid"></span>
+
+                <span class="chest-base">
+
+                    <span class="chest-lock">♥</span>
+
+                </span>
+
+                <span class="chest-gem">♥</span>
+
+            </span>
+
+            <span id="chestInstruction"
+                  class="chest-instruction">
+
+                ✦ Toca el cofre para abrirlo ✦
+
+            </span>
+
+        </button>
+
+
+        <!-- DECLARACIÓN FINAL -->
+
+        <div id="finalMessage"
+             class="final-message"
+             hidden>
+
+            <div class="final-heart">♥</div>
+
+            <h3 tabindex="-1">
+                Mi verdadero tesoro eres tú.
+            </h3>
+
+            <div class="ornament">
+                ✦ ─── ♡ ─── ✦
+            </div>
+
+            <p>
+                Tal vez esperabas encontrar oro, joyas
+                o algún secreto extraordinario al final
+                de esta aventura.
+            </p>
+
+            <p>
+                Pero desde el momento en que comenzamos
+                este viaje, el tesoro nunca estuvo escondido.
+                Siempre estuvo aquí, siendo la protagonista
+                de cada una de estas palabras.
+            </p>
+
+            <p>
+                Eres tú, mi amor. Tu sonrisa, tu mirada,
+                tu manera de hacerme feliz y esa forma
+                tan especial de hacer que mi mundo sea
+                un poquito más bonito.
+            </p>
+
+            <p>
+                No puedo prometerte una vida perfecta,
+                pero sí quiero construir contigo una historia
+                llena de respeto, cariño, aventuras,
+                complicidad y momentos inolvidables.
+            </p>
+
+            <p>
+                Quiero seguir descubriendo tus sueños,
+                celebrando tus alegrías y acompañándote
+                también en aquellos días en los que
+                necesites un abrazo.
+            </p>
+
+            <p class="final-love-declaration">
+                En esta vida, en la siguiente y en todas
+                las que pudieran existir, volvería a elegirte.
+            </p>
+
+            <div class="final-signature">
+
+                Te amo.<br>
+
+                Con todo mi corazón,<br>
+
+                <strong>Darwin.</strong>
+
+            </div>
+
+            <button id="restartAdventure"
+                    class="secondary-button">
+
+                ♡ Volver a vivir nuestra aventura
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="celebration"
+         class="celebration"
+         aria-hidden="true">
+    </div>
+
+</section>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

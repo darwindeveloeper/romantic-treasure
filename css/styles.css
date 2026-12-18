@@ -1,0 +1,1477 @@
+/* ==============================
+   CONFIGURACIÓN GENERAL
+============================== */
+
+:root {
+    --gold: #e9c78c;
+    --pink: #f4a6b9;
+    --white: #fff4f5;
+    --muted: #d5b9c6;
+    --dark: #160912;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 25%,
+            #68243c 0%, transparent 55%),
+        radial-gradient(ellipse at bottom right,
+            #46132d 0%, transparent 55%),
+        #160912;
+
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==============================
+   ESCENARIOS
+============================== */
+
+.scene {
+    display: none;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 40px 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.scene.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: reveal 1.2s ease both;
+}
+
+.hero,
+.video-card {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+}
+
+/* ==============================
+   PORTADA
+============================== */
+
+.treasure-icon {
+    font-size: 75px;
+    margin-bottom: 30px;
+    filter: drop-shadow(0 0 20px #d6a75c80);
+    animation: floating 3s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 22px;
+    font-weight: 500;
+}
+
+h1,
+h2 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+h1 {
+    font-size: clamp(48px, 9vw, 92px);
+}
+
+h1 span {
+    color: var(--gold);
+    font-style: italic;
+    text-shadow: 0 0 35px #e9c78c30;
+}
+
+h2 {
+    font-size: clamp(36px, 6vw, 60px);
+    color: var(--gold);
+}
+
+.ornament {
+    margin: 25px 0;
+    color: var(--gold);
+    letter-spacing: 8px;
+}
+
+.description {
+    max-width: 520px;
+    margin: 24px auto 35px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.dedication {
+    color: var(--pink);
+    margin-top: 30px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+}
+
+/* ==============================
+   BOTONES
+============================== */
+
+.magic-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 18px 30px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #f3d9aa, #c4995b);
+
+    color: #30151e;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    box-shadow: 0 0 30px #e9c78c30;
+    transition: all 0.3s ease;
+}
+
+.magic-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 45px #e9c78c60;
+}
+
+.magic-button:active {
+    transform: scale(0.97);
+}
+
+.magic-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 5px;
+}
+
+/* ==============================
+   VIDEO SECRETO
+============================== */
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #10070e;
+    border: 1px solid #e9c78c70;
+    border-radius: 18px;
+    overflow: hidden;
+
+    margin: 30px auto;
+    box-shadow: 0 10px 50px #00000060;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.video-container iframe[hidden] {
+    display: none;
+}
+
+#videoPlaceholder {
+    padding: 20px;
+    color: var(--pink);
+    font-style: italic;
+}
+
+/* ==============================
+   PARTÍCULAS Y CORAZONES
+============================== */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    color: var(--pink);
+    opacity: 0;
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.5;
+    }
+
+    85% {
+        opacity: 0.35;
+    }
+
+    100% {
+        transform: translateY(-115vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+@keyframes floating {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-13px);
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   DISEÑO RESPONSIVE
+============================== */
+
+@media (max-width: 600px) {
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .magic-button {
+        width: 100%;
+        max-width: 340px;
+        font-size: 14px;
+    }
+
+    .treasure-icon {
+        font-size: 60px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #particles {
+        display: none;
+    }
+
+}
+
+
+/* ==============================
+   MISIÓN 01: LA CARTA PERDIDA
+============================== */
+
+.mission-card {
+    width: 100%;
+    max-width: 700px;
+    text-align: center;
+}
+
+.clue-box {
+    background: rgba(233, 199, 140, 0.07);
+    border: 1px solid #e9c78c50;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 25px auto;
+}
+
+.clue-box span {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.clue-box p {
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+/* OBJETOS MISTERIOSOS */
+
+.objects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 30px auto;
+}
+
+.secret-object {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 25px 10px;
+    border: 1px solid #e9c78c35;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--white);
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.secret-object span {
+    font-size: 42px;
+    filter: drop-shadow(0 0 10px #e9c78c30);
+}
+
+.secret-object:not(:disabled):hover {
+    transform: translateY(-6px);
+    background: #63283d;
+    border-color: var(--gold);
+    box-shadow: 0 0 25px #e9c78c20;
+}
+
+.secret-object:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.secret-object.correct {
+    background: #633341;
+    border-color: var(--gold);
+    box-shadow: 0 0 35px #e9c78c60;
+}
+
+.secret-object.incorrect {
+    border-color: var(--pink);
+    animation: shake 0.4s ease;
+}
+
+.secret-object:disabled:not(.correct) {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#missionFeedback {
+    color: var(--pink);
+    min-height: 45px;
+    line-height: 1.7;
+    margin: 15px auto;
+}
+
+/* CARTA DE AMOR */
+
+.love-letter {
+    background: linear-gradient(135deg, #fff2df, #ead1b2);
+
+    color: #70394a;
+    padding: 35px;
+    border-radius: 8px;
+    border: 1px solid #cda986;
+
+    box-shadow: 0 10px 50px #00000070;
+    margin: 35px auto;
+
+    font-family: Georgia, serif;
+    animation: letterReveal 1.2s ease both;
+}
+
+.love-letter[hidden],
+.mission-reward[hidden] {
+    display: none;
+}
+
+.letter-heart {
+    font-size: 50px;
+    color: #a74760;
+    margin-bottom: 15px;
+}
+
+.love-letter h3 {
+    font-size: 26px;
+    font-weight: normal;
+    color: #963d56;
+    margin-bottom: 25px;
+}
+
+.love-letter p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.letter-signature {
+    margin-top: 30px;
+    text-align: right;
+    color: #963d56;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* RECOMPENSA */
+
+.mission-reward {
+    margin: 35px 0;
+    color: var(--gold);
+    animation: reveal 1s ease both;
+}
+
+.reward-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.treasure-progress {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 32px;
+    color: #92717f;
+    margin: 25px 0;
+}
+
+.treasure-progress .collected {
+    color: #ff759b;
+    text-shadow: 0 0 20px #ff759b;
+}
+
+/* ANIMACIONES */
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25%,
+    75% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+}
+
+@keyframes letterReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .objects-grid {
+        gap: 10px;
+    }
+
+    .secret-object {
+        padding: 22px 5px;
+        font-size: 12px;
+    }
+
+    .secret-object span {
+        font-size: 35px;
+    }
+
+    .love-letter {
+        padding: 24px;
+    }
+
+    .love-letter h3 {
+        font-size: 23px;
+    }
+
+}
+
+/* ==============================
+   MISIÓN 02: ACERTIJO DEL CORAZÓN
+============================== */
+
+.secret-phrase {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px auto;
+}
+
+.secret-phrase span {
+    padding: 12px 18px;
+    background: #ffffff08;
+    border: 1px solid #e9c78c35;
+    border-radius: 10px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+.secret-phrase span.unlocked {
+    background: #6a3448;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px #e9c78c25;
+    animation: reveal 0.6s ease both;
+}
+
+.riddle-counter {
+    color: var(--pink);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+/* ESPACIOS PARA LAS PALABRAS */
+
+.word-slots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 30px auto;
+}
+
+.word-slot {
+    flex: 0 1 50px;
+    min-width: 24px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #e9c78c70;
+    border-radius: 8px;
+    background: #e9c78c09;
+
+    color: var(--gold);
+    font-size: 24px;
+    font-family: Georgia, serif;
+}
+
+.word-slot.filled {
+    background: #673347;
+    border-color: var(--gold);
+}
+
+/* LETRAS DISPONIBLES */
+
+.letter-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.letter-tile {
+    min-width: 48px;
+    height: 48px;
+
+    border: 1px solid #e9c78c75;
+    border-radius: 10px;
+
+    color: var(--white);
+    background: #492338;
+
+    font-size: 20px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.letter-tile:not(:disabled):hover {
+    background: var(--gold);
+    color: var(--dark);
+    transform: translateY(-4px);
+}
+
+.letter-tile:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.letter-tile:focus-visible,
+.secondary-button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+/* BOTONES */
+
+.puzzle-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid #e9c78c60;
+    border-radius: 50px;
+    padding: 15px 25px;
+    color: var(--gold);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.secondary-button:not(:disabled):hover {
+    background: #e9c78c15;
+    border-color: var(--gold);
+}
+
+.magic-button:disabled,
+.secondary-button:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+
+#riddleFeedback {
+    min-height: 45px;
+    margin-top: 20px;
+    color: var(--pink);
+    line-height: 1.7;
+}
+
+#riddlePuzzle[hidden],
+#riddleReward[hidden] {
+    display: none;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .word-slots {
+        gap: 5px;
+    }
+
+    .word-slot {
+        flex-basis: 42px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .letter-tile {
+        min-width: 40px;
+        height: 44px;
+    }
+
+    .secret-phrase span {
+        padding: 10px 12px;
+        font-size: 15px;
+    }
+
+    .puzzle-actions .magic-button {
+        width: auto;
+    }
+
+}
+
+/* ==============================
+   MISIÓN 03: ATRAPA MI CORAZÓN
+============================== */
+
+.heart-score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0 12px;
+    color: var(--pink);
+    font-size: 14px;
+}
+
+.heart-score strong {
+    color: var(--gold);
+    font-size: 20px;
+}
+
+.heart-progress {
+    height: 8px;
+    width: 100%;
+    background: #ffffff12;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#heartProgressFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #d84679, #ff9fbd, #e9c78c);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* TABLERO DEL JUEGO */
+
+.heart-board {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    border: 1px solid #e9c78c45;
+    border-radius: 24px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 30% 30%,
+            #8b2d4840,
+            transparent 45%),
+        radial-gradient(circle at 80% 80%,
+            #6e294e50,
+            transparent 40%),
+        #1d0c19;
+
+    box-shadow:
+        inset 0 0 50px #00000040,
+        0 10px 40px #00000030;
+}
+
+.heart-board-message {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+    color: var(--muted);
+    font-style: italic;
+    padding: 20px;
+}
+
+.heart-board-message span {
+    font-size: 65px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+/* CORAZÓN INTERACTIVO */
+
+.heart-target {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #ffb3c9;
+    border-radius: 50%;
+
+    background: radial-gradient(circle, #a72c58, #451329);
+
+    box-shadow: 0 0 25px #ff759b70;
+    color: #ffb4cb;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        left 0.35s ease,
+        top 0.35s ease;
+}
+
+.heart-target span {
+    font-size: 36px;
+    animation: heartbeat 1s ease-in-out infinite;
+}
+
+.heart-target:hover {
+    color: #fff0f5;
+    box-shadow: 0 0 35px #ff759ba0;
+}
+
+.heart-target:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* MENSAJES ROMÁNTICOS */
+
+.heart-feedback {
+    min-height: 65px;
+    margin: 25px auto;
+    color: var(--pink);
+    line-height: 1.8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* PARTÍCULAS AL ATRAPAR CORAZONES */
+
+.heart-burst {
+    position: absolute;
+    color: #ff9abb;
+    font-size: 17px;
+    pointer-events: none;
+    z-index: 5;
+
+    animation: heartBurst 0.7s ease-out forwards;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.18);
+    }
+
+    45% {
+        transform: scale(1);
+    }
+
+    65% {
+        transform: scale(1.12);
+    }
+
+}
+
+@keyframes heartBurst {
+
+    from {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate(var(--burst-x), var(--burst-y)) scale(0.2);
+
+        opacity: 0;
+    }
+
+}
+
+/* ELEMENTOS OCULTOS */
+
+.heart-target[hidden],
+.heart-board[hidden],
+.heart-board-message[hidden],
+#heartReward[hidden],
+#startHeartGameBtn[hidden] {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .heart-board {
+        height: 290px;
+    }
+
+    .heart-target {
+        width: 60px;
+        height: 60px;
+    }
+
+    .heart-target span {
+        font-size: 32px;
+    }
+
+    .heart-feedback {
+        font-size: 16px;
+    }
+
+}
+
+/* ==============================
+   MISIÓN 04: EL CÓDIGO SECRETO
+============================== */
+
+.code-clues {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 30px auto;
+}
+
+.code-clue {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background: #ffffff06;
+    border: 1px solid #e9c78c30;
+    border-radius: 14px;
+
+    padding: 18px;
+    text-align: left;
+}
+
+.code-clue span {
+    color: var(--gold);
+    font-size: 25px;
+    font-family: Georgia, serif;
+    flex-shrink: 0;
+}
+
+.code-clue p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CAJA FUERTE */
+
+.code-panel {
+    max-width: 370px;
+    margin: 30px auto;
+    padding: 25px;
+
+    background: linear-gradient(145deg, #381a2b, #20101d);
+
+    border: 1px solid #e9c78c60;
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 50px #00000050,
+        inset 0 0 25px #e9c78c08;
+}
+
+.code-panel label {
+    display: block;
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* PANTALLA DE LA CLAVE */
+
+.code-input {
+    width: 100%;
+    height: 70px;
+
+    background: #140a12;
+    color: var(--gold);
+
+    border: 1px solid #e9c78c65;
+    border-radius: 12px;
+
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 13px;
+
+    padding-left: 13px;
+    outline: none;
+}
+
+.code-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px #e9c78c25;
+}
+
+.code-input::placeholder {
+    color: #a77e8d;
+}
+
+/* TECLADO NUMÉRICO */
+
+.code-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.code-keypad button {
+    height: 55px;
+
+    border: 1px solid #e9c78c40;
+    border-radius: 12px;
+
+    background: #ffffff08;
+    color: var(--white);
+
+    font-size: 20px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.code-keypad button:hover {
+    background: #e9c78c;
+    color: var(--dark);
+
+    box-shadow: 0 0 15px #e9c78c35;
+}
+
+.code-keypad button:active {
+    transform: scale(0.93);
+}
+
+.code-keypad button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.code-keypad button[data-action] {
+    color: var(--pink);
+    font-size: 15px;
+}
+
+#codeFeedback {
+    color: var(--pink);
+    min-height: 35px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+.code-panel .magic-button {
+    width: 100%;
+    font-size: 13px;
+    padding: 16px 10px;
+}
+
+.code-input.invalid-code {
+    border-color: #ec7598;
+    animation: shake 0.4s ease;
+}
+
+#secretCodeForm[hidden],
+#codeReward[hidden] {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .code-panel {
+        padding: 20px;
+    }
+
+    .code-clue {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .code-clue p {
+        font-size: 13px;
+    }
+
+}
+
+/* ==============================
+   EL GRAN TESORO FINAL
+============================== */
+
+.final-content {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+}
+
+/* BOTÓN DEL COFRE */
+
+.treasure-chest-button {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: transparent;
+    border: none;
+    padding: 15px;
+
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.treasure-chest-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+    border-radius: 15px;
+}
+
+.treasure-chest-button:disabled {
+    cursor: default;
+}
+
+/* ESTRUCTURA DEL COFRE */
+
+.chest-shell {
+    position: relative;
+    display: block;
+
+    width: 245px;
+    height: 200px;
+
+    perspective: 600px;
+
+    filter: drop-shadow(0 10px 20px #00000080);
+}
+
+/* TAPA DEL COFRE */
+
+.chest-lid {
+    position: absolute;
+    left: 0;
+    top: 30px;
+
+    width: 100%;
+    height: 70px;
+
+    border: 4px solid #d5ad62;
+    border-radius: 45px 45px 7px 7px;
+
+    background:
+        linear-gradient(90deg,
+            transparent 18%,
+            #d4a24a 18%,
+            #f2d598 23%,
+            transparent 23%,
+            transparent 77%,
+            #d4a24a 77%,
+            #f2d598 82%,
+            transparent 82%),
+        linear-gradient(180deg,
+            #975331,
+            #5a251c);
+
+    box-shadow: inset 0 8px 10px #ffffff10;
+
+    transform-origin: center bottom;
+    transition: transform 1s ease;
+
+    z-index: 3;
+}
+
+/* BASE DEL COFRE */
+
+.chest-base {
+    position: absolute;
+    top: 94px;
+    left: 0;
+
+    width: 100%;
+    height: 90px;
+
+    border: 4px solid #d5ad62;
+    border-radius: 6px 6px 15px 15px;
+
+    background:
+        linear-gradient(90deg,
+            transparent 18%,
+            #d4a24a 18%,
+            #f2d598 23%,
+            transparent 23%,
+            transparent 77%,
+            #d4a24a 77%,
+            #f2d598 82%,
+            transparent 82%),
+        repeating-linear-gradient(0deg,
+            #713720 0px,
+            #713720 18px,
+            #57271b 19px,
+            #57271b 21px);
+
+    box-shadow: inset 0 -12px 20px #00000045;
+
+    z-index: 2;
+}
+
+/* CERRADURA */
+
+.chest-lock {
+    position: absolute;
+    left: 50%;
+    top: -10px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 45px;
+
+    border-radius: 7px;
+    border: 2px solid #9e6a2f;
+
+    background: linear-gradient(135deg,
+            #f6dda2,
+            #c18b39);
+
+    font-size: 22px;
+    color: #783535;
+
+    box-shadow: 0 3px 8px #00000050;
+}
+
+/* ILUMINACIÓN DEL COFRE */
+
+.chest-glow {
+    position: absolute;
+    inset: -70px -60px;
+
+    background: radial-gradient(ellipse,
+            #fff0bd95,
+            #e9c78c35 35%,
+            transparent 70%);
+
+    opacity: 0;
+    transform: scale(0.5);
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s ease,
+        transform 1.5s ease;
+}
+
+/* CORAZÓN DEL TESORO */
+
+.chest-gem {
+    position: absolute;
+
+    left: 50%;
+    top: 22px;
+
+    color: #ffa3bd;
+    font-size: 65px;
+
+    text-shadow:
+        0 0 15px #ffffff,
+        0 0 35px #ff759b,
+        0 0 65px #ff759b;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, 40px) scale(0.3);
+
+    transition:
+        transform 1.2s ease,
+        opacity 1s ease;
+
+    z-index: 4;
+}
+
+/* ANIMACIÓN DE APERTURA */
+
+.treasure-chest-button.open .chest-lid {
+    transform:
+        translateY(-28px) rotateX(60deg);
+}
+
+.treasure-chest-button.open .chest-glow {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+.treasure-chest-button.open .chest-gem {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -20px) scale(1);
+}
+
+.chest-instruction {
+    margin-top: 15px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* DECLARACIÓN FINAL */
+
+.final-message {
+    margin: 45px auto 20px;
+    padding: 35px 25px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    border: 1px solid #e9c78c45;
+    border-radius: 24px;
+
+    box-shadow: 0 10px 55px #00000030;
+
+    animation: reveal 1.5s ease both;
+}
+
+.final-message[hidden] {
+    display: none;
+}
+
+.final-heart {
+    color: #ff95b3;
+    font-size: 65px;
+
+    text-shadow:
+        0 0 20px #ff759b,
+        0 0 40px #ff759b60;
+
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+.final-message h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: normal;
+    color: var(--gold);
+    margin-top: 20px;
+}
+
+.final-message p {
+    max-width: 540px;
+    margin: 22px auto;
+
+    color: var(--muted);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.final-message .final-love-declaration {
+    font-size: 24px;
+    color: var(--gold);
+    font-style: italic;
+}
+
+.final-signature {
+    margin: 35px 0;
+
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--pink);
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* LLUVIA DE CORAZONES */
+
+.celebration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.celebration-piece {
+    position: absolute;
+    top: -45px;
+
+    animation-name: celebrationFall;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@keyframes celebrationFall {
+
+    from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translate3d(var(--drift), 115vh, 0) rotate(540deg);
+
+        opacity: 0;
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .chest-shell {
+        width: 210px;
+    }
+
+    .final-message {
+        padding: 25px 20px;
+    }
+
+    .final-message p {
+        font-size: 16px;
+    }
+
+    .final-message .final-love-declaration {
+        font-size: 21px;
+    }
+
+}
